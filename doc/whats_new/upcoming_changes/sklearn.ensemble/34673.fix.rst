@@ -1,0 +1,7 @@
+- :class:`ensemble.BaggingClassifier`, :class:`ensemble.BaggingRegressor` and
+  :class:`ensemble.IsolationForest` now correctly handle ``sample_weight`` containing
+  zeros when ``bootstrap=False``. Previously, ``ValueError: Fewer non-zero entries in p
+  than size`` was raised when ``np.count_nonzero(sample_weight) < max_samples``. The
+  fix clamps ``max_samples`` to the number of non-zero weights for the
+  ``bootstrap=False`` path, so zero-weighted rows are excluded as if deleted.
+  :pr:`34673` by :user:`Aryan Singh <aryansk>`.
